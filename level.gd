@@ -9,6 +9,10 @@ extends Control
 @export var nine: PackedScene
 @export var ten: PackedScene
 @export var eleven: PackedScene
+const OneAssistant = preload("res://one_assistant.gd")
+# TESTING: true = the "1" assistant also appears in normal levels and every episode.
+# Set to false to only have it in the 11 boss fight.
+const TEST_ASSISTANT_EVERYWHERE = true
 var max_columns = 18
 var max_rows = 12
 var game_col
@@ -42,6 +46,7 @@ var ten_mine
 var ten_mine2
 var eleven_mine
 var eleven_mine2
+var one_assistant
 var boss_battle = false
 var quick_set_9 = Vector2i(-1, -1)
 var fake_end
@@ -668,6 +673,7 @@ func _ready() -> void :
 	game_board.ten_end.connect(_end_battle2)
 	game_board.eleven_intro.connect(_eleven_intro)
 	game_board.eleven_end.connect(_end_battle3)
+	if (TEST_ASSISTANT_EVERYWHERE && !Main.eleven): _start_one_assistant()
 	game_board.tool_wheel.connect(_reveal_tool_wheel)
 	$SVC / SV / ToolWheel.reveal.connect(_reveal_tool)
 	$SVC / SV / ToolWheel.quantize.connect(_quantize_tool)
@@ -1266,6 +1272,8 @@ func _eleven_intro() -> void :
 
 	get_tree().call_group("tiles", "set_disabled", false)
 
+	_start_one_assistant()
+
 	if ( !Main.db["stop_showing3"]):
 		var warning = load("res://9_warning.tscn")
 		var popup = warning.instantiate()
@@ -1585,6 +1593,7 @@ func _nine_intro() -> void :
 func _end_battle3(winner) -> void :
 	if (game_board.no_more_opening == true): return
 	game_board.no_more_opening = true
+	if (one_assistant != null): one_assistant.stop()
 	for e in eleven_mine_array:
 		e.call_deferred("stop")
 
@@ -2040,6 +2049,26 @@ func _eleven_zap(id):
 	eleven_mine_array[id].electricity_off()
 	if (eleven_mine_array[id].start): eleven_mine_array[id].spin_out()
 
+func _start_one_assistant() -> void :
+	if (one_assistant != null): return
+	one_assistant = OneAssistant.new()
+	$SVC / SV.add_child(one_assistant)
+	one_assistant.hit.connect(_one_assistant_hit)
+	if (eleven_mine != null): one_assistant.begin(eleven_mine, eleven_mine.speed)
+	else: one_assistant.begin(null, 1.0)
+
+func _one_assistant_hit() -> void :
+	if (game_board.no_more_opening || game_over): return
+	# same punishment as the 11's own zap
+	shake_screen(2, 1)
+	face_on = false
+	face.play("face" + face_type + "_X0")
+	hat.play("hat" + hat_type + "_hit")
+	# the extra flag only makes sense in boss fights (it would break the counter in normal levels)
+	if (Main.eleven || eleven_count > 0): game_board._flag_pass(true)
+	await get_tree().create_timer(1).timeout
+	if ( !game_board.no_more_opening): face_on = true
+
 func _eleven_barrage(id):
 	var good
 	var randx
@@ -2398,6 +2427,7 @@ func _challenge_coin_update() -> void :
 
 func _game_over(win) -> void :
 	game_over = true
+	if (one_assistant != null): one_assistant.stop()
 	$HUD / MineCounter.game_over = true
 	$HUD / MineCounter.flag_handicap = 0
 	$HUD / MineCounter.flag_multiplier = 1
