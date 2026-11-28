@@ -1,0 +1,33 @@
+GDRE Tools v2.7.4
+Windows 10.0.26200, AMD Radeon(TM) Graphics, vulkan
+Opening file: C:/Users/lebil/Downloads/MS+3.1.1_Windows_x86_64/MS+3.1.1_Windows_x86_64/MinesweeperPlus.exe
+Loaded 383 imported files
+Detected Engine Version: 4.4.0
+Detected Bytecode Revision: 4.3.0-stable (77af6ca)
+Verified 829 files, no errors detected!
+Extracted 829 files, no errors detected!
+Saved project config.
+
+
+********************************EXPORT REPORT********************************
+
+Totals:                                 
+Decompiled scripts:                     32
+Scripts not decompiled:                 0
+Imported resources for export session:  383
+Successfully converted:                 383
+Lossy:                                  1
+Rewrote metadata:                       296
+Non-importable conversions:             0
+Not converted:                          0
+Failed conversions:                     0
+-------------
+
+
+
+------------------------------------------------------------------------------------
+
+Use Godot editor version 4.4.0 to edit the project.
+
+*******************************************************************************
+

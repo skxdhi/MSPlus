@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ci0ow3ruklc2o"]
+
+[node name="EmptySquare" type="Control" groups=["tiles"]]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 64.0
+mouse_filter = 2
