@@ -1,0 +1,126 @@
+[gd_scene load_steps=7 format=3 uid="uid://i4qal502tvjx"]
+
+[ext_resource type="Script" uid="uid://c8pjhqsg5vlox" path="res://tool_wheel.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://ci0ow3ruklc2o" path="res://empty_square.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://deynxmk0ncfbq" path="res://assets/img/Numbers10.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://brc38i1f020uk" path="res://assets/img/Hand.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cwfop4coa48cg" path="res://assets/img/MoreCustomizerIcons.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://ca0r4sfk7m0vh" path="res://assets/img/flags.png" id="6"]
+
+[node name="ToolWheel" type="GridContainer"]
+texture_filter = 1
+offset_right = 192.0
+offset_bottom = 192.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 3
+script = ExtResource("1")
+
+[node name="EmptySquare1" parent="." instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="EmptySquare1"]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("3")
+centered = false
+hframes = 4
+vframes = 3
+frame = 1
+
+[node name="RevealButton" type="Button" parent="."]
+layout_mode = 2
+
+[node name="Sprite" type="Sprite2D" parent="RevealButton"]
+scale = Vector2(4, 4)
+texture = ExtResource("4")
+centered = false
+hframes = 2
+
+[node name="EmptySquare2" parent="." instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="EmptySquare2"]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("3")
+centered = false
+hframes = 4
+vframes = 3
+frame = 2
+
+[node name="QuantifyButton" type="Button" parent="."]
+layout_mode = 2
+
+[node name="Sprite" type="Sprite2D" parent="QuantifyButton"]
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("5")
+hframes = 4
+vframes = 4
+frame = 1
+
+[node name="EmptySquare3" parent="." instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="EmptySquare3"]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("3")
+centered = false
+hframes = 4
+vframes = 3
+frame = 3
+
+[node name="NegateButton" type="Button" parent="."]
+layout_mode = 2
+
+[node name="Sprite" type="Sprite2D" parent="NegateButton"]
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("5")
+hframes = 4
+vframes = 4
+frame = 1
+
+[node name="EmptySquare4" parent="." instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="EmptySquare4"]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("3")
+centered = false
+hframes = 4
+vframes = 3
+frame = 4
+
+[node name="FlagButton" type="Button" parent="."]
+layout_mode = 2
+
+[node name="Sprite" type="Sprite2D" parent="FlagButton"]
+position = Vector2(32, 32)
+scale = Vector2(4, 4)
+texture = ExtResource("6")
+hframes = 2
+vframes = 7
+
+[node name="EmptySquare5" parent="." instance=ExtResource("2")]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="EmptySquare5"]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("3")
+centered = false
+hframes = 4
+vframes = 3
+frame = 5
+
+[connection signal="pressed" from="RevealButton" to="." method="_on_reveal_button_pressed"]
+[connection signal="pressed" from="QuantifyButton" to="." method="_on_quantify_button_pressed"]
+[connection signal="pressed" from="NegateButton" to="." method="_on_negate_button_pressed"]
+[connection signal="pressed" from="FlagButton" to="." method="_on_flag_button_pressed"]
